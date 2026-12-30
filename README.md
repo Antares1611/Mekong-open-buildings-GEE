@@ -10,12 +10,12 @@ All four frames are standardized at **1:5,000** (`WGS 84 / UTM Zone 48N`, degree
 
 | 1. Urban Core — Can Tho City | 2. Linear Canal Settlement |
 | :---: | :---: |
-| ![Urban Core Can Tho](outputs/01_urban_core_can_tho.jpg) | ![Linear Canal Settlement](outputs/02_linear_canal_settlement.jpg) |
+| ![Urban Core Can Tho](outputs/01_urban_core_can_tho.png) | ![Linear Canal Settlement](outputs/02_linear_canal_settlement.png) |
 | *High-density street grid, commercial blocks, and riverfront clustering (`10°02'N, 105°47'E`)* | *Continuous ribbon development hugging meandering canals and orchard plots (`10°01'N, 105°42'E`)* |
 
 | 3. Rural Agricultural & Canal-Junction Settlement | 4. Coastal Shrimp Aquaculture Settlement |
 | :---: | :---: |
-| ![Agricultural Settlement](outputs/03_rice_field_settlement.jpg) | ![Coastal Shrimp Aquaculture](outputs/04_coastal_shrimp_aquaculture.jpg) |
+| ![Agricultural Settlement](outputs/03_rice_field_settlement.png) | ![Coastal Shrimp Aquaculture](outputs/04_coastal_shrimp_aquaculture.png) |
 | *Clustered housing anchored at waterway intersections beside diked agricultural/aquaculture plots (`8°57'N, 105°06'E`)* | *Dispersed residential clusters integrated with coastal shrimp ponds and mangrove buffers (`9°30'N, 106°13'E`)* |
 
 ---
@@ -32,13 +32,13 @@ All four frames are standardized at **1:5,000** (`WGS 84 / UTM Zone 48N`, degree
 
 ## Repository Structure
 ```text
-Mekong-Open-Buildings-GEE/
+Mekong-open-buildings-GEE/
 ├── README.md
 ├── notebooks/
 │   ├── Open_Building_Footprints_Mekong.ipynb
 │   └── open_building_footprints_mekong.py
 └── outputs/
-    ├── 01_urban_core_can_tho.jpg
-    ├── 02_linear_canal_settlement.jpg
-    ├── 03_rice_field_settlement.jpg
-    └── 04_coastal_shrimp_aquaculture.jpg
+    ├── 01_urban_core_can_tho.png
+    ├── 02_linear_canal_settlement.png
+    ├── 03_rice_field_settlement.png
+    └── 04_coastal_shrimp_aquaculture.png
