@@ -8,15 +8,35 @@ An automated **Google Colab** and **Google Earth Engine (GEE) Python API** workf
 
 All four frames are standardized at **1:5,000** (`WGS 84 / UTM Zone 48N`, degree grid `EPSG:4326`) over **Esri World Imagery** to compare building density, footprint geometry, and hydrological alignment across distinct Mekong landscapes:
 
-| 1. Urban Core — Can Tho City | 2. Linear Canal Settlement |
-| :---: | :---: |
-| ![Urban Core Can Tho](outputs/01_urban_core_can_tho.png) | ![Linear Canal Settlement](outputs/02_linear_canal_settlement.png) |
-| *High-density street grid, commercial blocks, and riverfront clustering (`10°02'N, 105°47'E`)* | *Continuous ribbon development hugging meandering canals and orchard plots (`10°01'N, 105°42'E`)* |
+<table>
+  <tr>
+    <th width="50%">1. Urban Core — Can Tho City</th>
+    <th width="50%">2. Linear Canal Settlement</th>
+  </tr>
+  <tr>
+    <td align="center"><img src="outputs/01_urban_core_can_tho.png" width="100%" alt="Urban Core Can Tho"></td>
+    <td align="center"><img src="outputs/02_linear_canal_settlement.png" width="100%" alt="Linear Canal Settlement"></td>
+  </tr>
+  <tr>
+    <td align="center"><em>High-density street grid, commercial blocks, and riverfront clustering (<code>10°02'N, 105°47'E</code>)</em></td>
+    <td align="center"><em>Continuous ribbon development hugging meandering canals and orchard plots (<code>10°01'N, 105°42'E</code>)</em></td>
+  </tr>
+</table>
 
-| 3. Rural Agricultural & Canal-Junction Settlement | 4. Coastal Shrimp Aquaculture Settlement |
-| :---: | :---: |
-| ![Agricultural Settlement](outputs/03_rice_field_settlement.png) | ![Coastal Shrimp Aquaculture](outputs/04_coastal_shrimp_aquaculture.png) |
-| *Clustered housing anchored at waterway intersections beside diked agricultural/aquaculture plots (`8°57'N, 105°06'E`)* | *Dispersed residential clusters integrated with coastal shrimp ponds and mangrove buffers (`9°30'N, 106°13'E`)* |
+<table>
+  <tr>
+    <th width="50%">3. Rural Agricultural Settlement</th>
+    <th width="50%">4. Coastal Shrimp Aquaculture Settlement</th>
+  </tr>
+  <tr>
+    <td align="center"><img src="outputs/03_rice_field_settlement.png" width="100%" alt="Rural Agricultural Settlement"></td>
+    <td align="center"><img src="outputs/04_coastal_shrimp_aquaculture.png" width="100%" alt="Coastal Shrimp Aquaculture"></td>
+  </tr>
+  <tr>
+    <td align="center"><em>Clustered housing anchored at waterway intersections beside diked plots (<code>8°57'N, 105°06'E</code>)</em></td>
+    <td align="center"><em>Dispersed residential clusters integrated with coastal shrimp ponds and mangroves (<code>9°30'N, 106°13'E</code>)</em></td>
+  </tr>
+</table>
 
 ---
 
