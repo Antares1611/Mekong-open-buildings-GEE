@@ -1,27 +1,44 @@
 # Mekong Delta Open Buildings Extraction (Google Earth Engine & Python)
 
-![Mekong Delta Building Footprints Preview](images/mekong_buildings_preview.png)
+An automated **Google Colab** and **Google Earth Engine (GEE) Python API** workflow that extracts **Google Open Buildings V3** polygon footprints—alongside companion land-cover and surface-water rasters—for the **Mekong Delta, Vietnam**, exporting GIS-ready Shapefiles directly to Google Drive for cartographic analysis in **QGIS**.
 
-## Overview
-An automated Google Colab and Earth Engine Python API workflow that extracts **Google Open Buildings V3** polygon footprints (plus companion land-cover and surface-water rasters) for the **Mekong Delta, Vietnam**, exporting GIS-ready Shapefiles directly to Google Drive for use in QGIS.
+---
+
+## Mekong Delta Settlement Typologies (Scale 1:5,000)
+
+All four frames are standardized at **1:5,000** (`WGS 84 / UTM Zone 48N`, degree grid `EPSG:4326`) over **Esri World Imagery** to compare building density, footprint geometry, and hydrological alignment across distinct Mekong landscapes:
+
+| 1. Urban Core — Can Tho City | 2. Linear Canal Settlement |
+| :---: | :---: |
+| ![Urban Core Can Tho](outputs/01_urban_core_can_tho.jpg) | ![Linear Canal Settlement](outputs/02_linear_canal_settlement.jpg) |
+| *High-density street grid, commercial blocks, and riverfront clustering (`10°02'N, 105°47'E`)* | *Continuous ribbon development hugging meandering canals and orchard plots (`10°01'N, 105°42'E`)* |
+
+| 3. Rural Agricultural & Canal-Junction Settlement | 4. Coastal Shrimp Aquaculture Settlement |
+| :---: | :---: |
+| ![Agricultural Settlement](outputs/03_rice_field_settlement.jpg) | ![Coastal Shrimp Aquaculture](outputs/04_coastal_shrimp_aquaculture.jpg) |
+| *Clustered housing anchored at waterway intersections beside diked agricultural/aquaculture plots (`8°57'N, 105°06'E`)* | *Dispersed residential clusters integrated with coastal shrimp ponds and mangrove buffers (`9°30'N, 106°13'E`)* |
+
+---
 
 ## Workflow & Technical Highlights
-1. **Authentication & Setup:** Initializes the Google Earth Engine Python API in Google Colab using a Google Cloud Project ID.
-2. **Spatial & Confidence Filtering:** Loads the Google Open Buildings V3 dataset, filters polygons by confidence threshold, and clips to the Mekong Delta study area bounding box.
-3. **Batch Export for Large Datasets:** Uses `ee.batch.Export.table.toDrive` to export geometries in **Shapefile (`.shp`)** format rather than CSV to avoid memory bottlenecks on high-density polygon extracts.
-4. **Companion Environmental Layers:** Extracted alongside 2022 Land Cover and 2021 Surface Water GeoTIFF rasters for integrated urban–rural spatial analysis.
+1. **Cloud Authentication & Setup:** Initializes the Earth Engine Python API in Google Colab using a registered Google Cloud Project ID (`ee.Initialize`).
+2. **Spatial & Confidence Filtering:** Loads the **Google Open Buildings V3** polygon collection, filters footprints by confidence score, and clips to the Mekong Delta study area bounding box.
+3. **Memory-Safe Batch Export:** Uses `ee.batch.Export.table.toDrive` to export geometries in **Shapefile (`.shp`)** format rather than CSV to avoid memory bottlenecks on high-density polygon extracts.
+4. **Multi-Layer Integration & Cartography:** Combined in QGIS with Esri World Imagery and companion environmental rasters (2022 Land Cover, 2021 Surface Water) using a standardized `1:5,000` Print Layout template.
 
-## Output Inventory *(Stored Externally Due to File Size)*
-Large vector and raster outputs are excluded from Git tracking and stored in Google Drive:
-- `Mekong_Delta_Buildings_SHP.shp` (+ `.cpg`, `.dbf`, `.fix`, `.prj`, `.shx`) — Filtered building footprint polygons[cite: 17]
-- `Mekong_Delta_LandCover_Raster_2022.tif` — Land cover raster[cite: 17]
-- `Mekong_Delta_Water_Raster_2021.tif` — Surface water raster[cite: 17]
+## Data Quality & Map Operations Notes
+- **ML Footprint Detection vs. Ground Truth:** Automated satellite-derived footprints perform strongly on dense urban roofs and clear linear canal housing, but can occasionally merge adjacent narrow tube houses or miss small structures under dense orchard/mangrove canopy.
+- **Scale & Projection Hygiene:** Projected to `EPSG:32648` (UTM Zone 48N) for accurate metric scale bars and geometric area preservation, paired with an `EPSG:4326` graticule for quick geographic reference.
 
 ## Repository Structure
-- `notebooks/` — Google Colab notebook (`.ipynb`) and standalone Python script (`.py`).
-- `images/` — Visual preview of the extracted footprints loaded in QGIS.
-
-## How to Run
-1. Open `notebooks/Open_Building_Footprints_Mekong.ipynb` in Google Colab.
-2. Replace `'YOUR-GCP-PROJECT-ID'` with your own Earth Engine–enabled Google Cloud Project ID.
-3. Run the cells sequentially and monitor export progress in the **Google Cloud Console / Earth Engine Tasks** tab.
+```text
+Mekong-Open-Buildings-GEE/
+├── README.md
+├── notebooks/
+│   ├── Open_Building_Footprints_Mekong.ipynb
+│   └── open_building_footprints_mekong.py
+└── outputs/
+    ├── 01_urban_core_can_tho.jpg
+    ├── 02_linear_canal_settlement.jpg
+    ├── 03_rice_field_settlement.jpg
+    └── 04_coastal_shrimp_aquaculture.jpg
